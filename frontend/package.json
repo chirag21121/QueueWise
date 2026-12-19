@@ -1,0 +1,25 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "set ROLLUP_NATIVE_PURE=1 && vite",
+    "build": "set ROLLUP_NATIVE_PURE=1 && vite build",
+    "lint": "oxlint",
+    "preview": "set ROLLUP_NATIVE_PURE=1 && vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "oxlint": "^1.97.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^5.4.21"
+  }
+}
