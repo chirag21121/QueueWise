@@ -10,8 +10,10 @@
     "preview": "set ROLLUP_NATIVE_PURE=1 && vite preview"
   },
   "dependencies": {
+    "axios": "^1.22.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
