@@ -1,53 +1,136 @@
 # QueueWise – Smart Queue Management Platform
 
-A MERN stack application for managing queues efficiently.
+## 1. Project Overview
 
-## Tech Stack
+QueueWise is a MERN-stack Smart Queue Management Platform designed to simplify queue management for businesses and customers.
 
-- **Frontend**: React + Vite + Tailwind CSS
-- **Backend**: Node.js + Express
-- **Database**: MongoDB + Mongoose
+It allows administrators to create and manage queues while customers can join queues digitally, receive tokens and track their queue status.
 
-## Project Structure
+## 2. Problem Statement
 
-```
+Traditional queue systems require customers to wait physically without knowing their position or when their turn will arrive. QueueWise provides a digital alternative that makes queue management easier and more organised.
+
+## 3. Main Features
+
+### Customer
+- Register and log in.
+- View available active queues.
+- Join a queue and receive a token.
+- View personal tokens and their status.
+
+### Admin
+- Register and log in.
+- Create and manage queues.
+- View queue information.
+- Call the next waiting token.
+- Manage token status.
+
+## 4. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend interface |
+| Tailwind CSS | UI styling |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB Atlas | Cloud database |
+| Mongoose | Database modelling |
+| JWT | Authentication |
+| bcryptjs | Password hashing |
+| Axios | API communication |
+
+## 5. System Architecture
+
+The React frontend communicates with the Express backend through REST APIs. The backend uses Mongoose to interact with MongoDB Atlas.
+
+The application has three main database models:
+
+- **User:** Stores customer and admin account information.
+- **Queue:** Stores queue details and current queue status.
+- **Token:** Stores customer tokens and their statuses.
+
+## 6. Project Structure
+
+```text
 QueueWise/
-├── frontend/       # React + Vite app
-├── backend/        # Express API server
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── server.js
+│   ├── .env.example
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
 ├── .gitignore
 └── README.md
 ```
 
-## Getting Started
+## 7. Installation and Setup
 
 ### Prerequisites
+- Node.js and npm
+- MongoDB Atlas account
+- Git
 
-- Node.js >= 18
-- MongoDB (local or Atlas)
+### Clone the repository
 
-### Backend
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd QueueWise
+```
+
+### Backend setup
 
 ```bash
 cd backend
-cp .env.example .env   # fill in your values
 npm install
+```
+
+Create a `.env` file using `.env.example` and configure the MongoDB connection string and JWT secret.
+
+Start the backend:
+
+```bash
 npm run dev
 ```
 
-Server runs at `http://localhost:5000`  
-Health check: `GET /api/health`
+### Frontend setup
 
-### Frontend
+Open another terminal:
 
 ```bash
 cd frontend
-cp .env.example .env
 npm install
 npm run dev
 ```
 
-App runs at `http://localhost:5173`
+Open the local URL displayed by Vite, normally `http://localhost:5173`.
 
-## Environment Variables
+## 8. Application Workflow
 
-See `backend/.env.example` and `frontend/.env.example`.
+1. Users register and log in.
+2. Admin creates a queue.
+3. Customers view available queues.
+4. Customers join a queue and receive a token.
+5. Admin calls the next waiting token.
+6. Customers can view their token status.
+
+## 9. Future Improvements
+
+- Real-time queue updates.
+- Estimated waiting time.
+- Notifications for customers.
+- Enhanced reporting and analytics.
+
+## 10. Conclusion
+
+QueueWise demonstrates how the MERN stack can be used to develop a practical digital queue management system. It provides a simple interface for customers and administrators while using MongoDB Atlas for persistent data storage.
